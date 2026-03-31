@@ -1,0 +1,57 @@
+{% extends "common/base.html" %}
+{% block title %}Contact - Hannah School{% endblock %}
+
+{% block content %}
+<div class="page-hero page-hero-campus2">
+    <h2 class="fw-bold">Contact Us</h2>
+    <p>We are here to help you.</p>
+</div>
+
+<div class="row gy-4">
+    <div class="col-lg-6">
+        <div class="card p-4">
+            <h5 class="primary-color mb-3">Send Feedback</h5>
+            <div id="feedbackAlert" class="alert d-none"></div>
+            <div class="mb-3">
+                <label class="form-label">Full Name *</label>
+                <input type="text" class="form-control" id="fbName" placeholder="Your full name">
+                <div id="fbNameErr" class="invalid-feedback"></div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Email *</label>
+                <input type="email" class="form-control" id="fbEmail" placeholder="you@example.com">
+                <div id="fbEmailErr" class="invalid-feedback"></div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Phone</label>
+                <input type="tel" class="form-control" id="fbPhone" placeholder="Optional">
+                <div id="fbPhoneErr" class="invalid-feedback"></div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Subject *</label>
+                <input type="text" class="form-control" id="fbSubject" placeholder="Feedback subject">
+                <div id="fbSubjectErr" class="invalid-feedback"></div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Message *</label>
+                <textarea class="form-control" id="fbMessage" rows="4" placeholder="Write your message..."></textarea>
+                <div id="fbMessageErr" class="invalid-feedback"></div>
+            </div>
+            <button class="btn btn-primary-custom" id="submitFeedbackBtn"><span id="submitFeedbackText">Send Feedback</span> <span id="submitFeedbackSpinner" class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span></button>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card p-4">
+            <h5 class="primary-color mb-3">Our Location</h5>
+            <p class="text-muted">Puttaparthi, Andhra Pradesh, India</p>
+            <div class="ratio ratio-16x9">
+                <iframe src="https://maps.google.com/maps?q=Puttaparthi&output=embed" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/contact.js') }}"></script>
+{% endblock %}

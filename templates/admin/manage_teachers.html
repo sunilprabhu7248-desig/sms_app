@@ -1,0 +1,181 @@
+{% extends "common/base.html" %}
+{% block title %}Manage Teachers{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/table.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/modals.css') }}">
+<style>
+    .table-wrap { overflow-x: hidden; }
+    #teachersTable { table-layout: fixed; width: 100%; }
+    #teachersTable th:nth-child(1) { width: 4%; }
+    #teachersTable th:nth-child(2) { width: 16%; }
+    #teachersTable th:nth-child(3) { width: 16%; }
+    #teachersTable th:nth-child(4) { width: 13%; }
+    #teachersTable th:nth-child(5) { width: 14%; }
+    #teachersTable th:nth-child(6) { width: 8%; }
+    #teachersTable th:nth-child(7) { width: 7%; }
+    #teachersTable th:nth-child(8) { width: 7%; }
+    #teachersTable th:nth-child(9) { width: 15%; }
+    #teachersTable td { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .action-cell { white-space: nowrap; }
+    .action-cell .btn-view, .action-cell .btn-edit, .action-cell .btn-del {
+        padding: 3px 7px; font-size: 0.75rem; margin-right: 2px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="primary-color mb-0">Manage Teachers</h2>
+        <small class="text-muted">Classes and Students counts reflect current assignments</small>
+    </div>
+    <button class="btn btn-primary-custom" id="addTeacherBtn">+ Add Teacher</button>
+</div>
+
+<div class="card p-3 mb-3">
+    <div class="d-flex gap-2 align-items-center flex-wrap">
+        <input type="text" class="form-control" id="searchTeacher" placeholder="Search by name or email...">
+        <button class="btn btn-primary-custom text-nowrap" id="searchTeacherBtn">Search</button>
+        <button class="btn btn-outline-secondary text-nowrap" id="clearTeacherBtn">Clear</button>
+    </div>
+</div>
+
+<div class="table-wrap">
+    <table class="table" id="teachersTable">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Qualification</th>
+                <th>Exp</th>
+                <th>Classes</th>
+                <th>Students</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="teachersBody">
+            <tr><td colspan="9" class="text-center text-muted py-4">Loading...</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="d-flex align-items-center mt-3" id="teachersPagination"></div>
+
+<!-- Add / Edit Modal -->
+<div class="modal fade" id="teacherModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="teacherModalTitle">Add Teacher</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="teacherId">
+                <div class="mb-3">
+                    <label class="form-label">Name *</label>
+                    <input type="text" class="form-control" id="teacherName" placeholder="Full name">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Email *</label>
+                    <input type="email" class="form-control" id="teacherEmail" placeholder="teacher@email.com">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Phone *</label>
+                    <input type="tel" class="form-control" id="teacherPhone" placeholder="Min 10 digits" maxlength="15">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Qualification</label>
+                    <input type="text" class="form-control" id="teacherQualification" placeholder="e.g. M.Sc, B.Ed">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Experience (years)</label>
+                    <input type="number" class="form-control" id="teacherExperience" placeholder="0" min="0">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Address</label>
+                    <input type="text" class="form-control" id="teacherAddress" placeholder="Address">
+                </div>
+                <div id="teacherFormMsg" class="mt-2"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary-custom" id="saveTeacherBtn">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirm Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Confirm Delete</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body"><p>Are you sure you want to delete this teacher?</p></div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- View Teacher Modal -->
+<div class="modal fade" id="viewTeacherModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Teacher Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold text-muted small">Full Name</label>
+                        <p class="mb-0 fs-6" id="viewTeacherName">-</p>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold text-muted small">Email</label>
+                        <p class="mb-0 fs-6" id="viewTeacherEmail">-</p>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold text-muted small">Phone</label>
+                        <p class="mb-0 fs-6" id="viewTeacherPhone">-</p>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold text-muted small">Qualification</label>
+                        <p class="mb-0 fs-6" id="viewTeacherQualification">-</p>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold text-muted small">Experience</label>
+                        <p class="mb-0 fs-6" id="viewTeacherExperience">-</p>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold text-muted small">Classes Assigned</label>
+                        <p class="mb-0 fs-6" id="viewTeacherClasses">-</p>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold text-muted small">Students Under</label>
+                        <p class="mb-0 fs-6" id="viewTeacherStudents">-</p>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold text-muted small">Address</label>
+                        <p class="mb-0 fs-6" id="viewTeacherAddress">-</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/admin_manage_teachers.js') }}"></script>
+{% endblock %}

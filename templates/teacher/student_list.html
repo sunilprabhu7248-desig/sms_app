@@ -1,0 +1,171 @@
+{% extends "common/base.html" %}
+{% block title %}My Students{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/table.css') }}">
+<style>
+.pct-good { color: #198754; font-weight: 600; }
+.pct-ok   { color: #fd7e14; font-weight: 600; }
+.pct-poor { color: #dc3545; font-weight: 600; }
+.marks-stats { display:flex; gap:24px; padding:12px 0 8px; border-bottom:1px solid #e9ecef; margin-bottom:12px; }
+.marks-stat  { font-size:.85rem; color:#6c757d; }
+.marks-stat strong { color:#212529; }
+</style>
+{% endblock %}
+
+{% block content %}
+<h2 class="primary-color mb-4">My Students</h2>
+
+<!-- Search -->
+<div class="card p-3 mb-3">
+    <div class="d-flex gap-2 align-items-center flex-wrap">
+        <input type="text" class="form-control" id="searchStudent" placeholder="Search by name, email or class...">
+        <button class="btn btn-primary-custom text-nowrap" id="searchStudentBtn">Search</button>
+        <button class="btn btn-outline-secondary text-nowrap" id="clearStudentBtn">Clear</button>
+    </div>
+</div>
+
+<!-- Table -->
+<div class="table-wrap">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>#</th><th>Name</th><th>Email</th><th>Class</th><th>Section</th><th>Overall %</th><th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="studentsBody">
+            <tr><td colspan="7" class="text-center text-muted py-4">Loading…</td></tr>
+        </tbody>
+    </table>
+</div>
+<div class="d-flex align-items-center mt-3" id="studentsPagination"></div>
+
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     MODAL 1 — View student details
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<div class="modal fade" id="viewStudentModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Student Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row g-3">
+                    <div class="col-6">
+                        <div class="fw-semibold text-muted small mb-1">Name</div>
+                        <div id="vmName">-</div>
+                    </div>
+                    <div class="col-6">
+                        <div class="fw-semibold text-muted small mb-1">Email</div>
+                        <div id="vmEmail">-</div>
+                    </div>
+                    <div class="col-6">
+                        <div class="fw-semibold text-muted small mb-1">Class</div>
+                        <div id="vmClass">-</div>
+                    </div>
+                    <div class="col-6">
+                        <div class="fw-semibold text-muted small mb-1">Section</div>
+                        <div id="vmSection">-</div>
+                    </div>
+                    <div class="col-6">
+                        <div class="fw-semibold text-muted small mb-1">Phone</div>
+                        <div id="vmPhone">-</div>
+                    </div>
+                    <div class="col-6">
+                        <div class="fw-semibold text-muted small mb-1">Overall Score</div>
+                        <div id="vmOverall">-</div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     MODAL 2 — Edit Marks  (Bootstrap modal, never an alert/prompt/new-tab)
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<div class="modal fade" id="editMarksModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <div>
+                    <h5 class="modal-title mb-0" id="emStudentName">Student</h5>
+                    <small class="text-muted" id="emStudentMeta"></small>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <!-- Add / update mark form -->
+                <h6 class="fw-semibold mb-3">Add / Update Mark</h6>
+                <div class="row g-2 mb-2">
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold small">Subject *</label>
+                        <select class="form-select form-select-sm" id="editMarkSubjectSel">
+                            <option value="">— Select subject —</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold small">Exam Type</label>
+                        <select class="form-select form-select-sm" id="editMarkExamType">
+                            <option value="Midterm">Midterm</option>
+                            <option value="Final">Final</option>
+                            <option value="Unit Test">Unit Test</option>
+                            <option value="Quiz">Quiz</option>
+                            <option value="Assignment">Assignment</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label fw-semibold small">Marks *</label>
+                        <input type="number" class="form-control form-control-sm" id="editMarkValue" placeholder="0" min="0">
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label fw-semibold small">Out of</label>
+                        <input type="number" class="form-control form-control-sm" id="editMarkMax" value="100" min="1">
+                    </div>
+                    <div class="col-md-1 d-flex align-items-end">
+                        <button class="btn btn-primary-custom btn-sm w-100" id="saveEditMarkBtn">Save</button>
+                    </div>
+                </div>
+                <div id="editMarkMsg" class="mb-3"></div>
+
+                <!-- Existing marks table -->
+                <div class="marks-stats">
+                    <div class="marks-stat">Records: <strong id="emCount">—</strong></div>
+                    <div class="marks-stat">Overall: <strong id="emOverall">—</strong></div>
+                </div>
+                <div class="table-wrap">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Subject</th><th>Exam Type</th><th>Marks</th><th>Out of</th><th>%</th>
+                            </tr>
+                        </thead>
+                        <tbody id="emMarksBody">
+                            <tr><td colspan="5" class="text-center text-muted py-3">Loading…</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div><!-- /modal-body -->
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/teacher_student_list.js') }}"></script>
+{% endblock %}

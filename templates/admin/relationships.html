@@ -1,0 +1,29 @@
+{% extends "common/base.html" %}
+{% block title %}Teacher-Student Relationships{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/table.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h2 class="primary-color mb-0">Teacher to Student Relationships</h2>
+
+<div class="card p-3 mb-4">
+    <div class="input-group">
+        <input type="text" class="form-control" id="searchRel" placeholder="Search by teacher or student name...">
+        <button class="btn btn-primary-custom" id="searchRelBtn">Search</button>
+        <button class="btn btn-outline-secondary" id="clearRelBtn">Clear</button>
+    </div>
+</div>
+
+<div id="relContainer">
+    <div class="text-center text-muted py-5">Loading relationships...</div>
+</div>
+
+<div class="d-flex align-items-center mt-3" id="relationshipsPagination"></div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/admin_relationships.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,30 @@
+/* ── Modal base ───────────────────────────────────────────── */
+.modal-content {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+.modal-header {
+    background-color: whitesmoke;
+    border-bottom: 1px solid lightgray;
+    border-radius: 12px 12px 0 0;
+    padding: 16px 20px;
+}
+
+.modal-title {
+    font-weight: 700;
+    color: steelblue;
+    font-size: 1rem;
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+.modal-footer {
+    background-color: whitesmoke;
+    border-top: 1px solid lightgray;
+    border-radius: 0 0 12px 12px;
+    padding: 12px 20px;
+}

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login — Hannah School</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a3c6e; --primary-mid: #2558a8; --primary-light: #4a7fd4;
+            --accent: #e8a020; --border: #dce4f0;
+            --text-main: #1e2d40; --text-muted: #6b7a94; --off-white: #f7f8fc;
+            --radius: 14px; --radius-sm: 9px;
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { height: 100%; font-family: 'DM Sans', system-ui, sans-serif; }
+
+        /* ── Navbar ── */
+        .top-nav {
+            position: fixed; top: 0; left: 0; bottom: 0; z-index: 100;
+            width: 230px;
+            background: rgba(10, 26, 48, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-right: 1px solid rgba(255,255,255,0.08);
+            display: flex; flex-direction: column; align-items: flex-start;
+            padding: 30px 18px;
+            gap: 22px;
+        }
+        .nav-brand {
+            display: flex; align-items: center; gap: 10px;
+            text-decoration: none; width: 100%;
+        }
+        .nav-brand-icon {
+            width: 40px; height: 40px;
+            background: linear-gradient(135deg, var(--primary-mid), var(--primary));
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .nav-brand-text { color: white; font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; }
+        .nav-links { display: flex; flex-direction: column; align-items: stretch; gap: 8px; width: 100%; }
+        .nav-link-item {
+            color: rgba(255,255,255,0.72); text-decoration: none; font-size: 13.5px;
+            font-weight: 500; padding: 6px 14px; border-radius: 7px;
+            transition: background 0.15s, color 0.15s;
+        }
+        .nav-link-item:hover { color: white; background: rgba(255,255,255,0.08); }
+        .nav-link-item.active { color: white; }
+        .nav-cta {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: var(--accent); color: white;
+            text-decoration: none; padding: 7px 18px;
+            border-radius: 7px; font-size: 13px; font-weight: 600;
+            transition: opacity 0.15s;
+        }
+        .nav-cta:hover { opacity: 0.88; color: white; }
+
+        /* ── Full-page bg ── */
+        .login-page {
+            min-height: 100vh;
+            background: url('/static/images/login_building.jpg') center center / cover no-repeat;
+            display: flex; align-items: center; justify-content: center;
+            padding: 100px 16px 48px 260px;
+            position: relative;
+        }
+        .login-page::before {
+            content: '';
+            position: fixed; inset: 0;
+            background: linear-gradient(160deg, rgba(8,20,45,0.55) 0%, rgba(8,20,45,0.80) 100%);
+        }
+
+        /* ── Center card ── */
+        .login-center {
+            position: relative; z-index: 1;
+            width: 100%; max-width: 460px;
+        }
+        .login-brand-header { text-align: center; margin-bottom: 28px; }
+        .login-brand-icon {
+            width: 52px; height: 52px;
+            background: linear-gradient(135deg, var(--primary-mid), var(--primary));
+            border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 14px;
+            box-shadow: 0 6px 20px rgba(37,88,168,0.45);
+        }
+        .login-school-name {
+            font-family: 'Playfair Display', serif; font-size: 1.7rem;
+            color: white; font-weight: 700;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+        }
+        .login-tagline { color: rgba(255,255,255,0.65); font-size: 13px; margin-top: 5px; }
+
+        /* ── Tabs ── */
+        .panel-tabs {
+            display: flex; background: rgba(255,255,255,0.12);
+            border-radius: 10px; padding: 4px; margin-bottom: 0;
+            backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,0.15);
+        }
+        .panel-tab {
+            flex: 1; padding: 10px 14px; background: none; border: none;
+            border-radius: 8px; font-size: 13.5px; font-weight: 600;
+            color: rgba(255,255,255,0.65); cursor: pointer; transition: all 0.2s;
+        }
+        .panel-tab:hover { color: white; }
+        .panel-tab.active { background: white; color: var(--primary); box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+
+        /* ── Card ── */
+        .login-card {
+            background: rgba(255,255,255,0.97); border-radius: 16px;
+            padding: 36px; box-shadow: 0 24px 64px rgba(0,0,0,0.35), 0 4px 20px rgba(0,0,0,0.15);
+            border: 1px solid rgba(255,255,255,0.3); margin-top: 6px;
+        }
+        .login-card h3 {
+            font-family: 'Playfair Display', serif; font-size: 1.35rem;
+            color: var(--primary); font-weight: 700; margin-bottom: 4px;
+        }
+        .login-card .subtitle { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; }
+        .notice-banner {
+            display: flex; align-items: flex-start; gap: 9px;
+            background: #fffbf0; border: 1.5px solid rgba(232,160,32,0.35);
+            border-radius: var(--radius-sm); padding: 10px 13px;
+            margin-bottom: 18px; font-size: 12.5px; color: #6b4c00; line-height: 1.5;
+        }
+        .field-group { margin-bottom: 17px; }
+        .field-label { display: block; font-size: 13px; font-weight: 600; color: var(--text-main); margin-bottom: 6px; }
+        .field-input {
+            width: 100%; border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+            padding: 11px 14px; font-size: 14px; font-family: inherit;
+            background: var(--off-white); color: var(--text-main);
+            transition: border-color 0.2s, box-shadow 0.2s, background 0.2s; outline: none;
+        }
+        .field-input:focus { border-color: var(--primary-mid); box-shadow: 0 0 0 3px rgba(37,88,168,0.10); background: white; }
+        .field-input::placeholder { color: #b0b8c8; }
+        .pw-toggle { display: flex; align-items: center; gap: 7px; margin-top: -4px; margin-bottom: 20px; }
+        .pw-toggle input { cursor: pointer; accent-color: var(--primary-mid); }
+        .pw-toggle label { font-size: 12.5px; color: var(--text-muted); cursor: pointer; }
+        .submit-btn {
+            width: 100%; padding: 12px;
+            background: linear-gradient(135deg, var(--primary-mid), var(--primary));
+            color: white; border: none; border-radius: var(--radius-sm);
+            font-size: 15px; font-weight: 600; font-family: inherit;
+            cursor: pointer; transition: transform 0.15s, box-shadow 0.15s;
+        }
+        .submit-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(37,88,168,0.35); }
+        .submit-btn:disabled { opacity: 0.7; cursor: not-allowed; transform: none; box-shadow: none; }
+        .form-divider { display: flex; align-items: center; gap: 12px; margin: 18px 0; color: #c0c8d8; font-size: 12px; }
+        .form-divider::before, .form-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+        .form-footer-note { text-align: center; font-size: 12.5px; color: var(--text-muted); }
+        .form-msg { margin-top: 14px; }
+        .msg-alert { padding: 10px 14px; border-radius: var(--radius-sm); font-size: 13.5px; font-weight: 500; }
+        .msg-success { background: #e8f7ef; color: #1a6040; border: 1px solid #b6e0cc; }
+        .msg-danger  { background: #fdecea; color: #8b2020; border: 1px solid #f2b8b5; }
+        .msg-warning { background: #fff8e6; color: #7a5200; border: 1px solid #f0d89a; }
+
+        /* ── Stats below card ── */
+        .login-stats {
+            display: flex; justify-content: center; gap: 36px;
+            margin-top: 28px; position: relative; z-index: 1;
+        }
+        .lst-item { text-align: center; }
+        .lst-num { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: white; display: block; }
+        .lst-lbl { font-size: 11px; color: rgba(255,255,255,0.55); font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; }
+
+        @media (max-width: 500px) {
+            .nav-links { display: none; }
+            .login-card { padding: 26px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ── Navbar ── -->
+<nav class="top-nav">
+    <a href="/" class="nav-brand">
+        <div class="nav-brand-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            </svg>
+        </div>
+        <span class="nav-brand-text">Hannah School</span>
+    </a>
+    <div class="nav-links">
+        <a href="/" class="nav-link-item">Home</a>
+        <a href="/about" class="nav-link-item">About</a>
+        <a href="/faculty" class="nav-link-item">Faculty</a>
+        <a href="/contact" class="nav-link-item">Contact</a>
+    </div>
+    <a href="/login" class="nav-cta active">Login</a>
+</nav>
+
+<!-- ── Full-page background ── -->
+<div class="login-page">
+    <div class="login-center">
+
+        <div class="login-brand-header">
+            <div class="login-brand-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                </svg>
+            </div>
+            <div class="login-school-name">Hannah School</div>
+            <div class="login-tagline">School Management System</div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="panel-tabs">
+            <button class="panel-tab active" data-panel="panelLogin">Sign In</button>
+            <button class="panel-tab" data-panel="panelForgot">Forgot Password</button>
+        </div>
+
+        <!-- Sign In -->
+        <div class="login-card login-panel" id="panelLogin">
+            <h3>Welcome back</h3>
+            <p class="subtitle">Use the credentials provided by your administrator.</p>
+            <div class="notice-banner">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#b07a00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span>Access is <strong>by invitation only</strong>. Accounts are created by the school administrator.</span>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="loginEmail">Email Address</label>
+                <input type="email" id="loginEmail" class="field-input" placeholder="your@email.com" autocomplete="email">
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" class="field-input" placeholder="Enter your password" autocomplete="current-password">
+            </div>
+            <div class="pw-toggle">
+                <input type="checkbox" id="showPw">
+                <label for="showPw">Show password</label>
+            </div>
+            <button class="submit-btn" id="loginBtn">Sign In</button>
+            <div class="form-msg" id="loginMessage"></div>
+        </div>
+
+        <!-- Forgot Password -->
+        <div class="login-card login-panel" id="panelForgot" style="display:none;">
+            <h3>Reset Password</h3>
+            <p class="subtitle">Enter your registered email and we'll send a temporary password.</p>
+            <div class="field-group">
+                <label class="field-label" for="forgotEmail">Registered Email</label>
+                <input type="email" id="forgotEmail" class="field-input" placeholder="your@email.com">
+            </div>
+            <button class="submit-btn" id="forgotBtn">Send Temporary Password</button>
+            <div class="form-msg" id="forgotMessage"></div>
+            <div class="form-divider">or</div>
+            <p class="form-footer-note">Don't have an account? Contact your school administrator.</p>
+        </div>
+
+        <!-- Stats -->
+        <div class="login-stats">
+            <div class="lst-item"><span class="lst-num">500+</span><span class="lst-lbl">Students</span></div>
+            <div class="lst-item"><span class="lst-num">40+</span><span class="lst-lbl">Teachers</span></div>
+            <div class="lst-item"><span class="lst-num">30+</span><span class="lst-lbl">Subjects</span></div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    const tabs = document.querySelectorAll('.panel-tab');
+    const panels = document.querySelectorAll('.login-panel');
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            const targetId = tab.getAttribute('data-panel');
+            tabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            panels.forEach(p => { p.style.display = p.id === targetId ? 'block' : 'none'; });
+        });
+    });
+    document.getElementById('showPw').addEventListener('change', function () {
+        document.getElementById('loginPassword').type = this.checked ? 'text' : 'password';
+    });
+    function isValidEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
+    function showMsg(id, text, type) { document.getElementById(id).innerHTML = `<div class="msg-alert msg-${type}">${text}</div>`; }
+    function clearMsg(id) { document.getElementById(id).innerHTML = ''; }
+    async function apiCall(url, method, body) {
+        try {
+            const res = await fetch(url, { method, headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) });
+            return await res.json();
+        } catch { return { success: false, message: 'Network error. Please try again.' }; }
+    }
+    document.getElementById('loginBtn').addEventListener('click', async () => {
+        const email = document.getElementById('loginEmail').value.trim();
+        const password = document.getElementById('loginPassword').value.trim();
+        clearMsg('loginMessage');
+        if (!email || !password) { showMsg('loginMessage', 'Please enter your email and password.', 'warning'); return; }
+        if (!isValidEmail(email)) { showMsg('loginMessage', 'Please enter a valid email address.', 'warning'); return; }
+        const btn = document.getElementById('loginBtn');
+        btn.disabled = true; btn.textContent = 'Signing in\u2026';
+        const result = await apiCall('/api/login', 'POST', { email, password });
+        btn.disabled = false; btn.textContent = 'Sign In';
+        if (result && result.success) { window.location.href = result.redirect; }
+        else { showMsg('loginMessage', (result && result.message) || 'Invalid credentials.', 'danger'); }
+    });
+    document.getElementById('forgotBtn').addEventListener('click', async () => {
+        const email = document.getElementById('forgotEmail').value.trim();
+        clearMsg('forgotMessage');
+        if (!email) { showMsg('forgotMessage', 'Please enter your email address.', 'warning'); return; }
+        if (!isValidEmail(email)) { showMsg('forgotMessage', 'Please enter a valid email address.', 'warning'); return; }
+        const btn = document.getElementById('forgotBtn');
+        btn.disabled = true; btn.textContent = 'Sending\u2026';
+        const result = await apiCall('/api/forgot-password', 'POST', { email });
+        btn.disabled = false; btn.textContent = 'Send Temporary Password';
+        showMsg('forgotMessage', (result && result.message) || 'Done.', result && result.success ? 'success' : 'danger');
+    });
+    document.addEventListener('keydown', e => {
+        if (e.key !== 'Enter') return;
+        const active = document.querySelector('.panel-tab.active').getAttribute('data-panel');
+        if (active === 'panelLogin') document.getElementById('loginBtn').click();
+        if (active === 'panelForgot') document.getElementById('forgotBtn').click();
+    });
+</script>
+</body>
+</html>

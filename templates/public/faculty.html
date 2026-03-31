@@ -1,0 +1,31 @@
+{% extends "common/base.html" %}
+{% block title %}Faculty - Hannah School{% endblock %}
+
+{% block content %}
+<div class="page-hero page-hero-classroom2">
+    <h2 class="fw-bold">Our Faculty</h2>
+    <p>Meet our dedicated team of teachers.</p>
+</div>
+
+<div class="row g-4" id="facultyList">
+    {% if teachers %}
+    {% for teacher in teachers %}
+    <div class="col-md-4">
+        <div class="card text-center p-4 h-100">
+            <div class="faculty-avatar mx-auto mb-3">{{ teacher.user.name[0] }}</div>
+            <h5 class="fw-bold">{{ teacher.user.name }}</h5>
+            <p class="text-muted mb-0">{{ teacher.qualification or 'Teacher' }}</p>
+        </div>
+    </div>
+    {% endfor %}
+    {% else %}
+    <div class="col-12">
+        <p class="text-muted text-center">No faculty members found.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/faculty.js') }}"></script>
+{% endblock %}

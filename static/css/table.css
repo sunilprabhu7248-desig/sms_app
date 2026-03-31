@@ -1,0 +1,163 @@
+/* Table wrapper*/
+.table-wrap {
+    background-color: white;
+    border-radius: 10px;
+    overflow-x: hidden;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
+}
+
+.table-wrap::-webkit-scrollbar {
+    height: 10px;
+}
+.table-wrap::-webkit-scrollbar-track {
+    background: #e2e8f0;
+    border-radius: 0 0 10px 10px;
+}
+.table-wrap::-webkit-scrollbar-thumb {
+    background: #94a3b8;
+    border-radius: 5px;
+}
+.table-wrap::-webkit-scrollbar-thumb:hover {
+    background: #64748b;
+}
+
+/* Table base*/
+.table {
+    margin-bottom: 0;
+    font-size: 0.9rem;
+    width: 100%;
+    table-layout: fixed;
+    word-break: break-word;
+}
+
+.table thead th {
+    background-color: whitesmoke;
+    color: slategray;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid lightgray;
+    padding: 12px 16px;
+}
+
+.table tbody tr {
+    transition: background 0.1s;
+}
+
+.table tbody tr:hover {
+    background-color: aliceblue;
+}
+
+.table tbody td {
+    padding: 11px 16px;
+    vertical-align: middle;
+    color: dimgray;
+    border-bottom: 1px solid whitesmoke;
+}
+
+.table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Action buttons in table*/
+.table tbody td:last-child {
+    white-space: normal;
+}
+
+.btn-view {
+    background-color: #e8f5e9;
+    color: #388e3c;
+    border: 1px solid #388e3c;
+    border-radius: 5px;
+    padding: 4px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.btn-view:hover {
+    background-color: #388e3c;
+    color: white;
+}
+
+.btn-edit {
+    background-color: lightsteelblue;
+    color: steelblue;
+    border: 1px solid steelblue;
+    border-radius: 5px;
+    padding: 4px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.btn-edit:hover {
+    background-color: steelblue;
+    color: white;
+}
+
+.btn-del {
+    background-color: mistyrose;
+    color: indianred;
+    border: 1px solid indianred;
+    border-radius: 5px;
+    padding: 4px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.btn-del:hover {
+    background-color: indianred;
+    color: white;
+}
+
+/* ── Search / clear buttons ─────────────────────────── */
+.btn-search { min-width: 90px; }
+.btn-clear  { min-width: 70px; }
+
+/* ── Photo preview (small, inside form) ─────────────── */
+.photo-preview {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #dee2e6;
+}
+
+/* ── Photo display (larger, inside view modal) ───────── */
+.photo-view {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 3px solid #dee2e6;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    display: block;
+}
+
+/* ── Row avatar (table cell thumbnail) ──────────────── */
+.row-avatar {
+    width: 38px;
+    height: 38px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #dee2e6;
+}
+
+.row-avatar-placeholder {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #e9ecef;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    color: #6c757d;
+    font-size: 14px;
+}

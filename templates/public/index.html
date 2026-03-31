@@ -1,0 +1,99 @@
+{% extends "common/base.html" %}
+{% block title %}Home - Hannah School{% endblock %}
+
+{% block content %}
+
+<div class="hero-section">
+    <div class="hero-badge">School Management System</div>
+    <h1 class="display-font">Hannah School</h1>
+    <p class="hero-lead lead mt-3 mb-4">A unified platform for administrators, teachers, and students to manage
+        academics seamlessly.</p>
+    <div class="hero-actions">
+        <a href="/login" class="btn-primary-custom btn-hero">Sign In to Portal</a>
+        <a href="/about" class="btn-accent btn-hero">Learn More</a>
+    </div>
+    <div class="hero-pills">
+        <span class="feature-pill-light">Secure Login</span>
+        <span class="feature-pill-light">Role-Based Access</span>
+        <span class="feature-pill-light">Marks Management</span>
+        <span class="feature-pill-light">Class Assignments</span>
+    </div>
+</div>
+
+<div class="roles-header">
+    <h4>Who Uses This Platform?</h4>
+    <p>Three roles, one unified system</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="role-card">
+            <img src="/static/images/campus_building.jpg" alt="Admin" class="role-card-img">
+            <div class="role-card-body">
+                <div class="role-card-icon icon-admin">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c0392b" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    </svg>
+                </div>
+                <h5 class="role-card-title">Administrator</h5>
+                <p class="role-card-desc">Full control over the system. Manage teachers, students, classes, subjects,
+                    and assignments. Create all user accounts.</p>
+                <div class="role-card-pills">
+                    <span class="feature-pill-sm">Manage Users</span>
+                    <span class="feature-pill-sm">View Reports</span>
+                    <span class="feature-pill-sm">Assign Classes</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="role-card">
+            <img src="/static/images/lecture_hall.jpg" alt="Teacher" class="role-card-img">
+            <div class="role-card-body">
+                <div class="role-card-icon icon-teacher">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a7a4a" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="3" width="20" height="14" rx="2" />
+                        <path d="M8 21h8M12 17v4" />
+                    </svg>
+                </div>
+                <h5 class="role-card-title">Teacher</h5>
+                <p class="role-card-desc">View your assigned classes and students. Enter and manage marks. Track student
+                    performance across subjects.</p>
+                <div class="role-card-pills">
+                    <span class="feature-pill-sm">Enter Marks</span>
+                    <span class="feature-pill-sm">View Students</span>
+                    <span class="feature-pill-sm">Track Progress</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="role-card">
+            <img src="/static/images/students_classroom.jpg" alt="Student" class="role-card-img">
+            <div class="role-card-body">
+                <div class="role-card-icon icon-student">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2558a8" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                        <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                    </svg>
+                </div>
+                <h5 class="role-card-title">Student</h5>
+                <p class="role-card-desc">Access your personal dashboard. View marks for all subjects, see your class
+                    details, and know your teachers.</p>
+                <div class="role-card-pills">
+                    <span class="feature-pill-sm">View Marks</span>
+                    <span class="feature-pill-sm">My Teachers</span>
+                    <span class="feature-pill-sm">Class Info</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/index.js') }}"></script>
+{% endblock %}

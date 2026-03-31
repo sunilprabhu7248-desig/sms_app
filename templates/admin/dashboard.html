@@ -1,0 +1,83 @@
+{% extends "common/base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<!-- Hero Header -->
+<div class="dashboard-header mb-4">
+    <h2 class="fw-bold mb-1 dashboard-title">Admin Dashboard</h2>
+    <p class="mb-0 dashboard-subtitle">Welcome back, {{ current_user.name }} &mdash; here's your school at a glance.</p>
+</div>
+
+<!-- Stat Cards -->
+<div class="stats-grid mb-4">
+    <div class="stat-card stat-card-blue">
+        <div class="stat-number">{{ stats.students }}</div>
+        <div class="stat-label">Total Students</div>
+    </div>
+    <div class="stat-card stat-card-green">
+        <div class="stat-number">{{ stats.teachers }}</div>
+        <div class="stat-label">Teachers</div>
+    </div>
+    <div class="stat-card stat-card-purple">
+        <div class="stat-number">{{ stats.subjects }}</div>
+        <div class="stat-label">Subjects</div>
+    </div>
+    <div class="stat-card stat-card-teal">
+        <div class="stat-number">{{ stats.assignments }}</div>
+        <div class="stat-label">Assignments</div>
+    </div>
+    <div class="stat-card stat-card-red">
+        <div class="stat-number">{{ stats.marks }}</div>
+        <div class="stat-label">Marks Recorded</div>
+    </div>
+</div>
+
+<!-- Management Cards -->
+<div class="section-header mb-3">
+    <span class="section-title">Manage School</span>
+</div>
+
+<div class="quick-links-grid mb-4">
+
+    <!-- Teachers -->
+    <a href="{{ url_for('admin.manage_teachers') }}" class="card quick-link p-4 text-decoration-none">
+        <div class="ql-title">Teachers</div>
+        <div class="ql-desc">Add, edit and manage teaching staff profiles.</div>
+        <div class="ql-stat ql-stat-blue">{{ stats.teachers }} registered &rarr;</div>
+    </a>
+
+    <!-- Students -->
+    <a href="{{ url_for('admin.manage_students') }}" class="card quick-link p-4 text-decoration-none">
+        <div class="ql-title">Students</div>
+        <div class="ql-desc">Enrol students, manage profiles and class assignments.</div>
+        <div class="ql-stat ql-stat-green">{{ stats.students }} enrolled &rarr;</div>
+    </a>
+
+
+    <!-- Subjects -->
+    <a href="{{ url_for('admin.manage_subjects') }}" class="card quick-link p-4 text-decoration-none">
+        <div class="ql-title">Subjects</div>
+        <div class="ql-desc">Define subjects and link them to the right classes.</div>
+        <div class="ql-stat ql-stat-purple">{{ stats.subjects }} subjects &rarr;</div>
+    </a>
+
+    <!-- Teacher Assignments -->
+    <a href="{{ url_for('admin.teacher_assignments') }}" class="card quick-link p-4 text-decoration-none">
+        <div class="ql-title">Assignments</div>
+        <div class="ql-desc">Assign teachers to subjects and classes.</div>
+        <div class="ql-stat ql-stat-teal">{{ stats.assignments }} assigned &rarr;</div>
+    </a>
+
+    <!-- Relationships -->
+    <a href="{{ url_for('admin.relationships') }}" class="card quick-link p-4 text-decoration-none">
+        <div class="ql-title">Relationships</div>
+        <div class="ql-desc">View full teacher &rarr; subject &rarr; student mark overview.</div>
+        <div class="ql-stat ql-stat-red">{{ stats.marks }} marks logged &rarr;</div>
+    </a>
+
+</div>
+{% endblock %}

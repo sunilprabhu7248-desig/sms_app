@@ -1,0 +1,104 @@
+/* ── Dashboard stats ─────────────────────────────────────────── */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+/* ── Quick links grid ────────────────────────────────────────── */
+.quick-links-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+}
+
+/* ── Setup steps ─────────────────────────────────────────────── */
+.setup-steps {
+    counter-reset: step;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.setup-step {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(37,88,168,0.1);
+}
+
+.setup-step:last-child { border-bottom: none; }
+
+.step-num {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--primary-mid);
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.step-done .step-num { background: var(--success); }
+
+.step-text { font-size: 13.5px; line-height: 1.5; }
+.step-text strong { color: var(--primary); }
+
+
+/* ── Admin dashboard header ─────────────────────────── */
+.dashboard-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+}
+
+.dashboard-subtitle {
+    opacity: .85;
+    font-size: 14px;
+}
+
+/* ── Quick-link card icon boxes ─────────────────────── */
+.ql-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 14px;
+}
+
+.ql-icon-blue    { background: linear-gradient(135deg, #2558a8, #1a3c6e); }
+.ql-icon-green   { background: linear-gradient(135deg, #1d9a5e, #0f6640); }
+.ql-icon-orange  { background: linear-gradient(135deg, #e8a020, #b8720a); }
+.ql-icon-purple  { background: linear-gradient(135deg, #6c3dc5, #4a2490); }
+.ql-icon-teal    { background: linear-gradient(135deg, #1a8a8a, #0f5f5f); }
+.ql-icon-red     { background: linear-gradient(135deg, #c0392b, #8c2020); }
+
+.ql-title {
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 4px;
+}
+
+.ql-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+
+.ql-stat {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ql-stat-blue   { color: var(--primary-mid); }
+.ql-stat-green  { color: var(--success);     }
+.ql-stat-orange { color: var(--warning);     }
+.ql-stat-purple { color: #6c3dc5;            }
+.ql-stat-teal   { color: #1a8a8a;            }
+.ql-stat-red    { color: var(--danger);      }

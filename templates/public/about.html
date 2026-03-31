@@ -1,0 +1,36 @@
+{% extends "common/base.html" %}
+{% block title %}About - Hannah School{% endblock %}
+
+{% block content %}
+<div class="page-hero page-hero-about">
+    <h2 class="fw-bold">About Our School</h2>
+    <p>Committed to academic excellence and student development.</p>
+</div>
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card p-4">
+            <p class="text-muted">
+                Our school has been providing quality education since its founding.
+                We are committed to academic excellence, character development,
+                and preparing students for a successful future.
+            </p>
+            <hr>
+            <div class="row mt-3">
+                <div class="col-md-6">
+                    <h5 class="primary-color">Our Mission</h5>
+                    <p class="text-muted">To provide a nurturing environment where every student can grow and excel.</p>
+                </div>
+                <div class="col-md-6">
+                    <h5 class="primary-color">Our Vision</h5>
+                    <p class="text-muted">To be the leading institution in holistic education and student development.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/about.js') }}"></script>
+{% endblock %}

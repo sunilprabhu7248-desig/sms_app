@@ -1,0 +1,27 @@
+/* ── Form controls ────────────────────────────────────────── */
+.form-control:focus,
+.form-select:focus {
+    border-color: steelblue;
+    box-shadow: 0 0 0 3px rgba(70, 130, 180, 0.2);
+}
+
+.form-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: dimgray;
+    margin-bottom: 5px;
+}
+
+.form-control,
+.form-select {
+    border-radius: 7px;
+    border: 1px solid lightgray;
+    font-size: 0.9rem;
+    color: dimgray;
+}
+
+/* ── Required marker ──────────────────────────────────────── */
+.required-star {
+    color: indianred;
+    margin-left: 2px;
+}

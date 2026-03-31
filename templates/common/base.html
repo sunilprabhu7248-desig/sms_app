@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Hannah School{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <div class="sidebar-brand-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                        <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                    </svg>
+                </div>
+                <div>
+                    <a href="{{ url_for('public.index') }}">School MS</a>
+                    <span class="sidebar-brand-sub">Management System</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                {% if current_user.is_authenticated %}
+                    {% if current_user.role == 'admin' %}
+                    <div class="sidebar-section-label">Admin Panel</div>
+                    <a class="sidebar-link" href="{{ url_for('admin.dashboard') }}">Dashboard</a>
+                    <a class="sidebar-link" href="{{ url_for('admin.manage_teachers') }}">Teachers</a>
+                    <a class="sidebar-link" href="{{ url_for('admin.manage_students') }}">Students</a>
+                    <a class="sidebar-link" href="{{ url_for('admin.manage_subjects') }}">Subjects</a>
+                    <a class="sidebar-link" href="{{ url_for('admin.teacher_assignments') }}">Assignments</a>
+                    <a class="sidebar-link" href="{{ url_for('admin.relationships') }}">Relationships</a>
+                    <a class="sidebar-link" href="{{ url_for('admin.manage_feedback') }}">Feedback</a>
+                    {% elif current_user.role == 'teacher' %}
+                    <div class="sidebar-section-label">Teacher Panel</div>
+                    <a class="sidebar-link" href="{{ url_for('teacher.dashboard') }}">Dashboard</a>
+                    <a class="sidebar-link" href="{{ url_for('teacher.student_list') }}">My Students</a>
+                    {% elif current_user.role == 'student' %}
+                    <div class="sidebar-section-label">Student Panel</div>
+                    <a class="sidebar-link" href="{{ url_for('student.dashboard') }}">Dashboard</a>
+                    {% endif %}
+                    <div class="sidebar-divider"></div>
+                    <div class="sidebar-user">
+                        <div class="sidebar-user-avatar">{{ current_user.name[0].upper() }}</div>
+                        <div class="sidebar-user-info">
+                            <span class="sidebar-user-name">{{ current_user.name }}</span>
+                            <span class="sidebar-user-role badge-role-{{ current_user.role }}">{{ current_user.role }}</span>
+                        </div>
+                    </div>
+                    <a class="sidebar-link sidebar-logout" href="{{ url_for('auth.logout') }}">Logout</a>
+                {% else %}
+                    <div class="sidebar-section-label">Navigation</div>
+                    <a class="sidebar-link" href="{{ url_for('public.index') }}">Home</a>
+                    <a class="sidebar-link" href="{{ url_for('public.about') }}">About</a>
+                    <a class="sidebar-link" href="{{ url_for('public.faculty') }}">Faculty</a>
+                    <a class="sidebar-link" href="{{ url_for('public.contact') }}">Contact</a>
+                    <div class="sidebar-divider"></div>
+                    <a class="sidebar-link" href="{{ url_for('auth.login') }}">Login</a>
+                {% endif %}
+            </nav>
+        </aside>
+
+        <button class="sidebar-toggle" id="sidebarToggle">&#9776;</button>
+
+        <main class="main-content">
+            <div id="message"></div>
+            {% block content %}{% endblock %}
+        </main>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Global config injected from Flask config.py - edit TABLE_PAGE_SIZE there
+        window.APP_CONFIG = {{ APP_CONFIG | tojson }};
+    </script>
+    <script src="{{ url_for('static', filename='js/base.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>

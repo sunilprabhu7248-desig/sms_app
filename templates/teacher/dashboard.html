@@ -1,0 +1,150 @@
+{% extends "common/base.html" %}
+{% block title %}Teacher Dashboard{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/table.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/modals.css') }}">
+<style>
+/* Student detail page (full-panel, not popup) */
+.student-detail-panel {
+    display: none;
+    position: fixed; inset: 0; z-index: 2000;
+    background: var(--off-white);
+    overflow-y: auto;
+    padding: 0;
+}
+.student-detail-panel.open { display: block; }
+.sdp-header {
+    background: linear-gradient(135deg, #1a3c6e 0%, #2558a8 100%);
+    padding: 24px 32px;
+    display: flex; align-items: center; gap: 16px;
+    position: sticky; top: 0; z-index: 10;
+}
+.sdp-back {
+    background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25);
+    color: white; padding: 7px 16px; border-radius: 8px; font-size: 13px;
+    font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px;
+    transition: background 0.15s;
+}
+.sdp-back:hover { background: rgba(255,255,255,0.25); }
+.sdp-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: white; font-weight: 700; }
+.sdp-subtitle { color: rgba(255,255,255,0.7); font-size: 13px; }
+.sdp-body { padding: 32px; max-width: 900px; margin: 0 auto; }
+.sdp-avatar {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: linear-gradient(135deg, #2558a8, #1a3c6e);
+    color: white; font-size: 1.6rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    margin-right: 16px; flex-shrink: 0;
+}
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 28px; }
+.info-item { }
+.info-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 4px; }
+.info-value { font-size: 15px; color: var(--text-main); font-weight: 500; }
+.marks-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.pct-badge {
+    display: inline-block; padding: 3px 12px; border-radius: 20px;
+    font-size: 12px; font-weight: 700;
+}
+.pct-badge.good { background: #e8f7ef; color: #1a6040; }
+.pct-badge.ok   { background: #fff8e6; color: #7a5200; }
+.pct-badge.poor { background: #fdecea; color: #8b2020; }
+/* Marks entry inside detail panel */
+.mark-entry-form { background: white; border-radius: 12px; padding: 20px; border: 1px solid var(--border); margin-bottom: 24px; }
+.mark-entry-form h6 { font-weight: 700; color: var(--primary); margin-bottom: 14px; }
+.mef-row { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+.mef-field { flex: 1; min-width: 120px; }
+.mef-field label { display: block; font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 5px; }
+.mef-field input, .mef-field select {
+    width: 100%; border: 1.5px solid var(--border); border-radius: 8px;
+    padding: 9px 12px; font-size: 14px; background: var(--off-white); outline: none;
+    transition: border-color 0.2s;
+}
+.mef-field input:focus, .mef-field select:focus { border-color: var(--primary-mid); background: white; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-header dashboard-header-teacher">
+    <h2 class="fw-bold mb-1 dashboard-title">Teacher Dashboard</h2>
+    <p class="mb-0 dashboard-subtitle">Welcome, {{ current_user.name }}</p>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="stat-card stat-card-orange">
+            <div class="stat-number">{{ teacher.experience or 0 }} <span style="font-size:1rem">yrs</span></div>
+            <div class="stat-label">Experience</div>
+            <div class="stat-icon">🏅</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card stat-card-green">
+            <div class="stat-number">{{ assignments | length }}</div>
+            <div class="stat-label">Subjects Assigned</div>
+            <div class="stat-icon">📚</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card stat-card-blue">
+            <div class="stat-number">{{ total_students or 0 }}</div>
+            <div class="stat-label">Total Students</div>
+            <div class="stat-icon">👥</div>
+        </div>
+    </div>
+</div>
+
+<div class="row gy-3 mb-5">
+    <div class="col-md-6">
+        <div class="card p-3 h-100">
+            <h5 class="mb-3 section-title">Teacher Profile</h5>
+            <p><strong>Name:</strong> {{ teacher.user.name }}</p>
+            <p><strong>Email:</strong> {{ teacher.user.email }}</p>
+            <p><strong>Qualification:</strong> {{ teacher.qualification or 'N/A' }}</p>
+            <p><strong>Assignments:</strong> {{ assignments | length }}</p>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card p-3 h-100">
+            <h5 class="mb-3 section-title">🏆 Top Students</h5>
+            {% if best_students %}
+            <ul class="list-group list-group-flush">
+                {% for row in best_students %}
+                <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                    <span>{{ row.student.user.name }}
+                        <small class="text-muted">({{ row.student.cls.name if row.student.cls else 'N/A' }})</small>
+                    </span>
+                    <span class="badge {% if row.percent >= 75 %}bg-success{% elif row.percent >= 50 %}bg-warning text-dark{% else %}bg-danger{% endif %}">
+                        {{ row.percent|round(1) }}%
+                    </span>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p class="text-muted mb-0">No student scores available yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="section-header mb-3">
+    <span class="section-title">My Subject Assignments</span>
+</div>
+<div class="table-wrap">
+    <table class="table">
+        <thead><tr><th>#</th><th>Subject</th><th>Class</th></tr></thead>
+        <tbody>
+            {% if assignments %}
+                {% for a in assignments %}
+                <tr><td>{{ loop.index }}</td><td>{{ a.subject.name }}</td><td>{{ a.cls.name }}</td></tr>
+                {% endfor %}
+            {% else %}
+                <tr><td colspan="3" class="text-center text-muted py-4">No assignments yet.</td></tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}{% endblock %}
